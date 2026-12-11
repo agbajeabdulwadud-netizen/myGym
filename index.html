@@ -148,6 +148,52 @@
       .reveal{opacity:1;transform:none}
     }
 
+
+    /* Premium interaction and navigation polish */
+    :root{scroll-padding-top:90px}
+    .topbar{position:fixed;width:min(1160px,calc(100% - 44px));transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+    .topbar.is-scrolled{background:rgba(17,20,17,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:rgba(201,243,29,.2);box-shadow:0 12px 32px rgba(0,0,0,.16)}
+    nav a{position:relative;transition:color .2s ease}
+    nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:2px;background:var(--lime);transition:right .22s ease}
+    nav a:hover:after,nav a.active:after{right:0}
+    .btn,.nav-cta{min-height:46px;transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+    .btn:hover,.nav-cta:hover{box-shadow:0 10px 24px rgba(201,243,29,.15)}
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+    .skip-link{position:fixed;top:10px;left:10px;z-index:30;padding:12px 16px;background:var(--lime);color:#111;transform:translateY(-150%);font-size:12px;font-weight:800}
+    .skip-link:focus{transform:translateY(0)}
+    .scroll-progress{position:fixed;z-index:20;top:0;left:0;width:100%;height:3px;background:transparent;pointer-events:none}
+    .scroll-progress span{display:block;width:0;height:100%;background:var(--lime);box-shadow:0 0 12px rgba(201,243,29,.45)}
+    .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 42%,rgba(201,243,29,.08),transparent 38%)}
+    .about-photo{box-shadow:18px 18px 0 rgba(201,243,29,.09)}
+    .service-card{box-shadow:0 14px 34px rgba(17,20,17,.07)}
+    .service-card:hover{box-shadow:0 22px 42px rgba(17,20,17,.14)}
+    .price-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease}
+    .price-card:hover{border-color:rgba(201,243,29,.65);box-shadow:0 18px 36px rgba(0,0,0,.18)}
+    .price-card.featured{box-shadow:0 0 0 1px rgba(201,243,29,.16),0 16px 34px rgba(0,0,0,.18)}
+    .contact form{box-shadow:0 24px 60px rgba(17,20,17,.12)}
+    .field input,.field textarea,.field select{min-height:46px;transition:border-color .2s ease,box-shadow .2s ease}
+    .field input:focus,.field textarea:focus,.field select:focus{box-shadow:0 0 0 3px rgba(102,125,0,.12)}
+    .floating-whatsapp{position:fixed;z-index:8;right:22px;bottom:22px;display:flex;align-items:center;gap:10px;padding:13px 17px;background:var(--lime);color:#111411;font-size:11px;font-weight:800;letter-spacing:.04em;box-shadow:0 12px 30px rgba(0,0,0,.24);transition:transform .2s ease,box-shadow .2s ease}
+    .floating-whatsapp:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.3)}
+    .wa-dot{width:8px;height:8px;border-radius:50%;background:#243000;box-shadow:0 0 0 4px rgba(36,48,0,.12)}
+    .floating-whatsapp b{font-size:15px}
+    .quote-section{background:linear-gradient(115deg,#202820,#171d17 72%);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+    .quote-inner blockquote{max-width:800px}
+    .contact-detail a{transition:opacity .2s ease;text-decoration:underline;text-decoration-color:rgba(17,20,17,.35);text-underline-offset:4px}
+    .contact-detail a:hover{opacity:.7}
+    @media(max-width:800px){
+      .topbar{width:calc(100% - 32px)}
+      .topbar.is-scrolled{width:100%;padding-left:16px;padding-right:16px}
+      .floating-whatsapp{right:14px;bottom:14px;padding:12px 14px}
+    }
+    @media(max-width:520px){
+      :root{scroll-padding-top:78px}
+      .about-photo{box-shadow:10px 10px 0 rgba(201,243,29,.09)}
+      .floating-whatsapp{font-size:0;width:50px;height:50px;justify-content:center;border-radius:50%;padding:0}
+      .floating-whatsapp .wa-dot{width:10px;height:10px}
+      .floating-whatsapp b{font-size:18px}
+    }
+
     @media(max-width:800px){
       .topbar{height:68px}.menu{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#171d17;padding:22px;flex-direction:column;gap:20px;border-bottom:1px solid var(--line)}nav.open{display:flex}.nav-cta{display:none}
       .hero{min-height:700px}.hero:before{background:linear-gradient(90deg,rgba(12,16,12,.92),rgba(12,16,12,.45)),linear-gradient(0deg,rgba(12,16,12,.5),transparent),url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80") 58% center/cover}
@@ -163,6 +209,8 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
   <header class="topbar wrap">
     <a class="brand" href="#home" aria-label="The Training Club home"><span class="brand-mark">T</span><span>THE TRAINING CLUB</span></a>
     <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">MENU ☰</button>
@@ -172,7 +220,7 @@
     <a class="nav-cta" href="#contact">Start your journey ↗</a>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero" id="home">
       <div class="wrap hero-content">
         <div class="eyebrow">Your next level starts here</div>
@@ -248,9 +296,9 @@
 
     <section class="quote-section" id="testimonials">
       <div class="wrap quote-inner">
-        <div class="eyebrow">Real progress. Real people.</div>
-        <blockquote>“YOUR STORY COULD BE THE NEXT <span>SUCCESS STORY.</span>”</blockquote>
-        <div class="quote-by">Member testimonial — replace with an approved customer review</div>
+        <div class="eyebrow">Progress is built one session at a time</div>
+        <blockquote>“CONSISTENCY TURNS SMALL STEPS INTO <span>REAL CHANGE.</span>”</blockquote>
+        <div class="quote-by">Your journey. Your pace. Your next level.</div>
       </div>
     </section>
 
@@ -274,14 +322,15 @@
           <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 080..." required></div>
           <div class="field"><label for="goal">What is your main goal?</label><select id="goal" name="goal" required><option value="">Choose a goal</option><option>Build strength</option><option>Improve fitness</option><option>Weight management</option><option>Personal coaching</option><option>I'm just exploring</option></select></div>
           <div class="field"><label for="message">Anything else? (optional)</label><textarea id="message" name="message" placeholder="Tell us a little about what you're looking for"></textarea></div>
-          <button class="btn form-btn" type="submit">Send enquiry ↗</button>
-          <div class="form-message" id="formMessage" role="status">Thanks for your interest! This demo form is not connected yet. Please call or WhatsApp 09042407509, or email abdulwadudagbaje@gmail.com to enquire.</div>
+          <button class="btn form-btn" type="submit">Continue on WhatsApp ↗</button>
+          <div class="form-message" id="formMessage" role="status" aria-live="polite">Your enquiry is ready. WhatsApp will open with your details filled in; review and send the message there.</div>
         </form>
       </div>
     </section>
   </main>
 
   <footer><div class="wrap footer-inner"><div><strong>THE TRAINING CLUB</strong> &nbsp; © <span id="year"></span> All rights reserved.</div><div>Ìbarà, Abeokuta · Open daily 7am–10pm · <a class="backtop" href="#home">Back to top ↑</a></div></div></footer>
+  <a class="floating-whatsapp" href="https://wa.me/2349042407509" target="_blank" rel="noopener" aria-label="Chat with the gym on WhatsApp"><span class="wa-dot" aria-hidden="true"></span><span>Chat with us</span><b aria-hidden="true">↗</b></a>
   <script>
 
     // Reveal sections and cards as they enter the viewport.
@@ -343,11 +392,48 @@
       revealTargets.forEach(el=>el.classList.add('is-visible'));
     }
 
+
+    // Header treatment, reading progress and current-section navigation.
+    const header=document.querySelector('.topbar');
+    const progress=document.getElementById('scrollProgress');
+    const updatePageChrome=()=>{
+      const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+      const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+      progress.style.width=percent+'%';
+      header.classList.toggle('is-scrolled',window.scrollY>24);
+    };
+    updatePageChrome();
+    window.addEventListener('scroll',updatePageChrome,{passive:true});
+    const sectionLinks=[...document.querySelectorAll('#nav a[href^="#"]')];
+    const sectionObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          sectionLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+        }
+      });
+    },{rootMargin:'-28% 0px -62% 0px'});
+    document.querySelectorAll('main section[id]').forEach(section=>sectionObserver.observe(section));
+
     const menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('nav');
     menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'CLOSE ✕':'MENU ☰';});
     nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='MENU ☰';}));
     document.getElementById('year').textContent=new Date().getFullYear();
-    document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formMessage').style.display='block';});
+    document.getElementById('leadForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const form=e.currentTarget;
+      if(!form.reportValidity()) return;
+      const data=new FormData(form);
+      const message=[
+        'Hello, I would like to enquire about gym membership.',
+        '',
+        'Name: '+data.get('name'),
+        'Phone: '+data.get('phone'),
+        'Fitness goal: '+data.get('goal'),
+        'Additional details: '+(data.get('message')||'Not provided')
+      ].join('\n');
+      document.getElementById('formMessage').style.display='block';
+      window.open('https://wa.me/2349042407509?text='+encodeURIComponent(message),'_blank','noopener');
+    });
   </script>
 </body>
 </html>
