@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10120f">
+  <title>Gym Admin · Enquiries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#10120f;--panel:#191d18;--panel2:#20251e;--line:#30382c;--text:#f4f5ed;--muted:#a5ad9c;--lime:#c8f169;--red:#ff8d83}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#28321c 0,transparent 36%),var(--bg);color:var(--text);font:15px 'DM Sans',sans-serif;min-height:100vh}
+    button,input,select{font:inherit}a{color:inherit}.shell{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+    .brand{font:800 15px Manrope,sans-serif;letter-spacing:.13em}.brand span{color:var(--lime)}.tag{font-size:12px;color:var(--muted);margin-top:4px}
+    .eyebrow{color:var(--lime);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    h1{font:800 clamp(32px,5vw,48px)/1.08 Manrope,sans-serif;letter-spacing:-.045em;margin:12px 0 8px}.sub{color:var(--muted);margin:0}
+    main{padding:46px 0 80px}.panel{background:rgba(25,29,24,.94);border:1px solid var(--line);border-radius:18px;padding:26px}
+    .login{max-width:480px;margin:55px auto}.login p{color:var(--muted);line-height:1.65}.field{display:grid;gap:8px;margin:22px 0}.field label{font-size:13px;color:#dce2d4}
+    input,select{width:100%;background:#10140f;border:1px solid #414a3b;border-radius:10px;padding:14px;color:var(--text);min-height:48px}
+    input:focus,select:focus,button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+    .btn{border:0;border-radius:999px;padding:13px 19px;background:var(--lime);color:#14180f;font-weight:800;cursor:pointer;min-height:46px}.btn:disabled{opacity:.55;cursor:wait}
+    .status{font-size:13px;line-height:1.5;color:var(--muted);min-height:20px;margin-top:14px}.status.error{color:var(--red)}.status.ok{color:var(--lime)}
+    .topline{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}.top-actions{display:flex;gap:10px;align-items:center}
+    .ghost{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:11px 16px;cursor:pointer;min-height:44px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.stat{padding:19px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.stat strong{display:block;font:800 30px Manrope,sans-serif}.stat span{font-size:12px;color:var(--muted)}
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}.toolbar input{flex:1;min-width:200px}.toolbar select{width:auto;min-width:155px}
+    .list{display:grid;gap:12px}.lead{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr auto;gap:15px}
+    .lead h3{font:700 17px Manrope,sans-serif;margin:0 0 7px}.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:12px}.goal{color:#d9e5c5;margin:12px 0 6px;font-size:13px}.message{color:#c4cabb;line-height:1.55;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .lead-actions{display:flex;align-items:flex-start;gap:8px}.lead-actions select{min-width:130px;padding:10px;font-size:12px;min-height:40px}.call{color:var(--lime);font-size:13px;text-decoration:none}
+    .empty{text-align:center;color:var(--muted);padding:42px 15px;border:1px dashed var(--line);border-radius:14px}.hidden{display:none!important}
+    footer{color:#788171;text-align:center;font-size:12px;padding:25px 0 40px}
+    @media(max-width:640px){.shell{width:min(100% - 24px,1120px)}header{height:68px}.tag{display:none}main{padding:32px 0 55px}.panel{padding:21px}.stats{gap:8px}.stat{padding:14px 12px}.stat strong{font-size:25px}.lead{grid-template-columns:1fr}.lead-actions{justify-content:space-between}.toolbar select{flex:1}.login{margin:30px auto}}
+  </style>
+</head>
+<body>
+  <header><div><div class="brand">GYM <span>ADMIN</span></div><div class="tag">Private enquiry management</div></div><div id="account" class="tag"></div></header>
+  <main class="shell">
+    <section id="loginView" class="panel login">
+      <div class="eyebrow">Restricted access</div><h1>Welcome back.</h1>
+      <p>Sign in with the approved gym administrator email. We'll send a one-time sign-in link to your inbox.</p>
+      <form id="loginForm">
+        <div class="field"><label for="email">Administrator email</label><input id="email" type="email" autocomplete="email" value="abdulwadudagbaje@gmail.com" required></div>
+        <button class="btn" id="sendLink" type="submit">Send secure sign-in link ↗</button>
+      </form>
+      <div id="loginStatus" class="status" role="status" aria-live="polite"></div>
+    </section>
+    <section id="dashboardView" class="hidden">
+      <div class="topline"><div><div class="eyebrow">Enquiry overview</div><h1>Good to see you.</h1><p class="sub">Keep track of people interested in joining the gym.</p></div><div class="top-actions"><button class="ghost" id="refresh">Refresh ↻</button><button class="ghost" id="signOut">Sign out</button></div></div>
+      <div class="stats"><div class="stat"><strong id="totalCount">0</strong><span>Total enquiries</span></div><div class="stat"><strong id="newCount">0</strong><span>New enquiries</span></div><div class="stat"><strong id="closedCount">0</strong><span>Closed enquiries</span></div></div>
+      <div class="toolbar"><input id="search" type="search" placeholder="Search name, phone or message…" aria-label="Search enquiries"><select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select></div>
+      <div id="listStatus" class="status" role="status" aria-live="polite"></div><div id="leadList" class="list"></div>
+    </section>
+  </main>
+  <footer>Private admin area · Customer enquiries are protected by database row-level security.</footer>
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+    const SUPABASE_URL='https://hswsuywgmnohqqpdrqvy.supabase.co';
+    const SUPABASE_KEY='sb_publishable_n_mNn7dGowEQPqBq1B5b4g_prSl0wpO';
+    const ADMIN_EMAIL='abdulwadudagbaje@gmail.com';
+    const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+    const $=id=>document.getElementById(id);
+    let enquiries=[];
+    const setStatus=(id,message,type='')=>{const el=$(id);el.textContent=message;el.className='status '+type};
+    const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    function showLogin(){ $('loginView').classList.remove('hidden');$('dashboardView').classList.add('hidden');$('account').textContent=''; }
+    function showDashboard(email){$('loginView').classList.add('hidden');$('dashboardView').classList.remove('hidden');$('account').textContent=email;}
+    async function checkSession(){
+      const {data:{session},error}=await supabase.auth.getSession();
+      if(error||!session){showLogin();return}
+      const email=(session.user.email||'').toLowerCase();
+      if(email!==ADMIN_EMAIL){await supabase.auth.signOut();showLogin();setStatus('loginStatus','This account is not authorised.','error');return}
+      showDashboard(email);await loadEnquiries();
+    }
+    $('loginForm').addEventListener('submit',async event=>{
+      event.preventDefault();const email=$('email').value.trim().toLowerCase();
+      if(email!==ADMIN_EMAIL){setStatus('loginStatus','This email is not on the administrator allowlist.','error');return}
+      const button=$('sendLink');button.disabled=true;button.textContent='Sending…';setStatus('loginStatus','Requesting your secure sign-in link…');
+      const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin+window.location.pathname,shouldCreateUser:true}});
+      button.disabled=false;button.textContent='Send secure sign-in link ↗';
+      if(error){setStatus('loginStatus',error.message,'error');return}
+      setStatus('loginStatus','Sign-in link sent. Check your inbox (and spam folder), then open the link on this device.','ok');
+    });
+    supabase.auth.onAuthStateChange((_event,session)=>{
+      if(!session){showLogin();return}
+      const email=(session.user.email||'').toLowerCase();
+      if(email!==ADMIN_EMAIL){supabase.auth.signOut();showLogin();setStatus('loginStatus','This account is not authorised.','error');return}
+      showDashboard(email);loadEnquiries();
+    });
+    async function loadEnquiries(){
+      setStatus('listStatus','Loading enquiries…');
+      const {data,error}=await supabase.from('enquiries').select('id,full_name,phone,email,goal,message,created_at,status').order('created_at',{ascending:false}).limit(250);
+      if(error){enquiries=[];render();setStatus('listStatus','Could not load enquiries: '+error.message,'error');return}
+      enquiries=data||[];setStatus('listStatus',enquiries.length?'Showing the latest '+enquiries.length+' enquiries.':'No enquiries have been submitted yet.');render();
+    }
+    function render(){
+      $('totalCount').textContent=enquiries.length;
+      $('newCount').textContent=enquiries.filter(x=>x.status==='new').length;
+      $('closedCount').textContent=enquiries.filter(x=>x.status==='closed').length;
+      const query=$('search').value.trim().toLowerCase(),filter=$('statusFilter').value;
+      const rows=enquiries.filter(x=>(filter==='all'||x.status===filter)&&[x.full_name,x.phone,x.email,x.goal,x.message].some(v=>String(v||'').toLowerCase().includes(query)));
+      $('leadList').innerHTML=rows.length?rows.map(x=>{
+        const date=new Date(x.created_at).toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'});
+        return '<article class="lead"><div><h3>'+escapeHTML(x.full_name)+'</h3><div class="meta"><span>'+escapeHTML(date)+'</span><a class="call" href="tel:'+escapeHTML(x.phone)+'">'+escapeHTML(x.phone)+'</a>'+(x.email?'<span>'+escapeHTML(x.email)+'</span>':'')+'</div>'+(x.goal?'<div class="goal">Goal: '+escapeHTML(x.goal)+'</div>':'')+(x.message?'<div class="message">'+escapeHTML(x.message)+'</div>':'')+'</div><div class="lead-actions"><select aria-label="Update status for '+escapeHTML(x.full_name)+'" data-id="'+escapeHTML(x.id)+'"><option value="new" '+(x.status==='new'?'selected':'')+'>New</option><option value="contacted" '+(x.status==='contacted'?'selected':'')+'>Contacted</option><option value="closed" '+(x.status==='closed'?'selected':'')+'>Closed</option></select></div></article>';
+      }).join(''):'<div class="empty">No enquiries match this filter.</div>';
+      $('leadList').querySelectorAll('select[data-id]').forEach(select=>select.addEventListener('change',()=>updateStatus(select.dataset.id,select.value,select)));
+    }
+    async function updateStatus(id,status,control){
+      control.disabled=true;setStatus('listStatus','Updating enquiry…');
+      const {error}=await supabase.from('enquiries').update({status}).eq('id',id);
+      control.disabled=false;
+      if(error){setStatus('listStatus','Status update failed: '+error.message,'error');await loadEnquiries();return}
+      const item=enquiries.find(x=>x.id===id);if(item)item.status=status;
+      setStatus('listStatus','Enquiry status updated.','ok');render();
+    }
+    $('search').addEventListener('input',render);$('statusFilter').addEventListener('change',render);
+    $('refresh').addEventListener('click',loadEnquiries);
+    $('signOut').addEventListener('click',async()=>{await supabase.auth.signOut();showLogin();setStatus('loginStatus','You have signed out.');});
+    checkSession();
+  </script>
+</body>
+</html>
