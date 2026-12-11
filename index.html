@@ -320,12 +320,13 @@
         <form id="leadForm">
           <h3>MAKE YOUR MOVE.</h3>
           <p>Leave your details and the gym team can get back to you. You can also email <a href="mailto:abdulwadudagbaje@gmail.com">us directly</a>.</p>
-          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Enter your name" required></div>
-          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 080..." required></div>
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Enter your name" required></div>
+          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="e.g. 080..." required></div>
           <div class="field"><label for="goal">What is your main goal?</label><select id="goal" name="goal" required><option value="">Choose a goal</option><option>Build strength</option><option>Improve fitness</option><option>Weight management</option><option>Personal coaching</option><option>I'm just exploring</option></select></div>
-          <div class="field"><label for="message">Anything else? (optional)</label><textarea id="message" name="message" placeholder="Tell us a little about what you're looking for"></textarea></div>
-          <button class="btn form-btn" type="submit">Continue on WhatsApp ↗</button>
-          <div class="form-message" id="formMessage" role="status" aria-live="polite">Your enquiry is ready. WhatsApp will open with your details filled in; review and send the message there.</div>
+          <div class="field"><label for="message">Anything else? (optional)</label><textarea id="message" name="message" maxlength="2000" placeholder="Tell us a little about what you're looking for"></textarea></div>
+          <div class="field" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <button class="btn form-btn" id="submitLead" type="submit">Send enquiry ↗</button>
+          <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
         </form>
       </div>
     </section>
@@ -420,21 +421,51 @@
     menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'CLOSE ✕':'MENU ☰';});
     nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='MENU ☰';}));
     document.getElementById('year').textContent=new Date().getFullYear();
-    document.getElementById('leadForm').addEventListener('submit',e=>{
+    // Store enquiries in Supabase using the public publishable key.
+    // RLS allows anonymous inserts only; public visitors cannot read submitted leads.
+    const SUPABASE_URL='https://hswsuywgmnohqqpdrqvy.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY='sb_publishable_n_mNn7dGowEQPqBq1B5b4g_prSl0wpO';
+    document.getElementById('leadForm').addEventListener('submit',async e=>{
       e.preventDefault();
       const form=e.currentTarget;
       if(!form.reportValidity()) return;
       const data=new FormData(form);
-      const message=[
-        'Hello, I would like to enquire about gym membership.',
-        '',
-        'Name: '+data.get('name'),
-        'Phone: '+data.get('phone'),
-        'Fitness goal: '+data.get('goal'),
-        'Additional details: '+(data.get('message')||'Not provided')
-      ].join('\n');
-      document.getElementById('formMessage').style.display='block';
-      window.open('https://wa.me/2349042407509?text='+encodeURIComponent(message),'_blank','noopener');
+      const status=document.getElementById('formMessage');
+      const submit=document.getElementById('submitLead');
+      if(data.get('website')) return;
+      const payload={
+        full_name:String(data.get('name')||'').trim(),
+        phone:String(data.get('phone')||'').trim(),
+        goal:String(data.get('goal')||'').trim(),
+        message:String(data.get('message')||'').trim() || null
+      };
+      submit.disabled=true;
+      submit.textContent='Sending…';
+      status.style.display='block';
+      status.style.color='#4d5d16';
+      status.textContent='Sending your enquiry securely…';
+      try{
+        const response=await fetch(SUPABASE_URL+'/rest/v1/enquiries',{
+          method:'POST',
+          headers:{
+            'apikey':SUPABASE_PUBLISHABLE_KEY,
+            'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY,
+            'Content-Type':'application/json',
+            'Prefer':'return=minimal'
+          },
+          body:JSON.stringify(payload)
+        });
+        if(!response.ok) throw new Error('Submission failed ('+response.status+').');
+        status.textContent='Thank you! Your enquiry has been received. The gym team can follow up using the phone number you provided.';
+        form.reset();
+      }catch(error){
+        console.error('Enquiry submission error:',error);
+        status.style.color='#9b2c2c';
+        status.textContent='We could not submit your enquiry right now. Please try again, or contact us directly on WhatsApp or by phone.';
+      }finally{
+        submit.disabled=false;
+        submit.textContent='Send enquiry ↗';
+      }
     });
   </script>
 </body>
